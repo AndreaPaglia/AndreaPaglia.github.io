@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html class="dark" lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>Andrea Paglia | Data Scientist</title>
+    <link href="https://fonts.googleapis.com" rel="preconnect"/>
+    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Space+Grotesk:wght@300;400;500;700;900&amp;display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script src="assets/js/tailwind-config.js"></script>
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body class="bg-background text-on-surface font-body selection:bg-tertiary selection:text-surface">
+    <!-- TopNavBar -->
+    <nav class="fixed top-0 w-full z-50 glass-nav">
+        <div class="flex justify-between items-center px-8 py-4 max-w-7xl mx-auto">
+            <div class="hidden md:flex items-center space-x-8 font-headline font-bold tracking-tight">
+                <a class="text-[#d6e4f9] hover:text-[#00daf3] transition-colors duration-200" href="#experience">Experience</a>
+                <a class="text-[#d6e4f9] hover:text-[#00daf3] transition-colors duration-200" href="#education">Education</a>
+                <a class="text-[#d6e4f9] hover:text-[#00daf3] transition-colors duration-200" href="#projects">Projects</a>
+                <a class="text-[#d6e4f9] hover:text-[#00daf3] transition-colors duration-200" href="mailto:contact-removed">Contact</a>
+            </div>
+            
+            <!-- Social Icons (Moved to Right Side) -->
+            <div class="flex items-center gap-4 ml-auto">
+                <a href="https://github.com/AndreaPaglia" target="_blank" class="text-on-surface-variant hover:text-white p-2 rounded-full transition-all duration-300 active:scale-90" aria-label="GitHub">
+                    <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" clip-rule="evenodd" /></svg>
+                </a>
+                <a href="https://www.linkedin.com/in/andrea-paglia" target="_blank" class="text-on-surface-variant hover:text-[#0A66C2] p-2 rounded-full transition-all duration-300 active:scale-90" aria-label="LinkedIn">
+                    <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z" clip-rule="evenodd" /></svg>
+                </a>
+            </div>
+        </div>
+    </nav>
+    <main class="pt-32 pb-24 px-8 max-w-7xl mx-auto">
+        <!-- Hero Header -->
+        <header class="mb-24 flex flex-col md:flex-row md:items-end justify-between gap-8 fade-in-section">
+            <div class="max-w-3xl slide-up-section">
+                <div class="flex items-center gap-3 mb-4">
+                    <span class="w-12 h-0.5 bg-tertiary"></span>
+                    <span class="font-label text-tertiary uppercase tracking-widest text-sm font-bold">Curriculum Vitae</span>
+                </div>
+                <h1 class="text-6xl md:text-8xl font-headline font-black tracking-tighter text-on-surface mb-6">
+                    Andrea <br/> <span class="text-tertiary">Paglia.</span>
+                </h1>
+                <p class="text-on-surface-variant text-lg leading-relaxed max-w-2xl font-body">
+                    I'm a Data Scientist specialized in A/B testing, predictive modeling, and analytics infrastructure. My work focuses on driving data-informed product decisions and optimizing revenue across the gaming and e-commerce industries.
+                </p>
+            </div>
+        </header>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-16">
+            <!-- Left Column: Experience & Education -->
+            <div class="lg:col-span-8 space-y-24">
+                <!-- Experience Section -->
+                <section id="experience">
+                    <h2 class="text-3xl font-headline font-bold text-on-surface mb-12 flex items-center gap-4 fade-in-section">
+                        Experience <span class="h-px flex-grow bg-surface-container-highest"></span>
+                    </h2>
+                    <div class="space-y-16">
+
+                        <!-- Role 1 -->
+                        <div class="timeline-item relative pl-8 border-l border-surface-container-highest timeline-dot slide-up-section">
+                            <div class="glass-card p-8 ml-2">
+                                <div class="flex flex-col md:flex-row md:items-center justify-between gap-2 mb-4">
+                                    <h3 class="text-xl font-headline font-bold text-on-surface">Data Scientist</h3>
+                                    <span class="font-label text-tertiary text-sm bg-tertiary/10 border border-tertiary/20 px-4 py-1.5 rounded-full">MAR 2024 — PRESENT</span>
+                                </div>
+                                <p class="text-lg font-headline font-medium text-primary mb-6">Whatwapp</p>
+                                <p class="text-on-surface-variant leading-relaxed">
+                                    Working on the core data stack and A/B testing frameworks, while developing autonomous AI agent workflows for root cause analysis and automated data querying.
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Role 2 -->
+                        <div class="timeline-item relative pl-8 border-l border-surface-container-highest timeline-dot slide-up-section">
+                            <div class="glass-card p-8 ml-2">
+                                <div class="flex flex-col md:flex-row md:items-center justify-between gap-2 mb-4">
+                                    <h3 class="text-xl font-headline font-bold text-on-surface">Data Scientist & Business Analyst</h3>
+                                    <span class="font-label text-on-surface-variant/80 text-sm bg-white/5 border border-white/10 px-4 py-1.5 rounded-full">MAY 2017 — FEB 2024</span>
+                                </div>
+                                <p class="text-lg font-headline font-medium text-primary mb-6">Everli</p>
+                                <p class="text-on-surface-variant leading-relaxed">
+                                    Worked on the implementation of analytics tracking systems, developed predictive ML models for courier logistics, and defined A/B tests to optimize UX and conversion.
+                                </p>
+                            </div>
+                        </div>
+
+                    </div>
+                </section>
+
+                <!-- Education Section -->
+                <section id="education">
+                    <h2 class="text-3xl font-headline font-bold text-on-surface mb-12 flex items-center gap-4 fade-in-section">
+                        Education <span class="h-px flex-grow bg-surface-container-highest"></span>
+                    </h2>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                        <div class="glass-card p-8 group slide-up-section">
+                            <span class="font-label text-tertiary text-xs tracking-widest uppercase mb-4 block">M.Sc. Accounting, Strategy and Control</span>
+                            <h4 class="text-xl font-headline font-bold text-on-surface mb-2">Copenhagen Business School</h4>
+                            <p class="text-on-surface-variant text-sm mb-6">Copenhagen, Denmark</p>
+                            <div class="flex items-center gap-2 text-xs text-on-surface-variant/50">
+                                <span class="material-symbols-outlined text-sm">calendar_today</span>
+                                2014 — 2016
+                            </div>
+                        </div>
+                        <div class="glass-card p-8 group slide-up-section delay-1">
+                            <span class="font-label text-tertiary text-xs tracking-widest uppercase mb-4 block">B.Sc. Economics</span>
+                            <h4 class="text-xl font-headline font-bold text-on-surface mb-2">Università Commerciale L. Bocconi</h4>
+                            <p class="text-on-surface-variant text-sm mb-6">Milan, Italy</p>
+                            <div class="flex items-center gap-2 text-xs text-on-surface-variant/50">
+                                <span class="material-symbols-outlined text-sm">calendar_today</span>
+                                2011 — 2014
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Personal Projects Section -->
+                <section id="projects" class="pt-8">
+                    <h2 class="text-3xl font-headline font-bold text-on-surface mb-12 flex items-center gap-4 fade-in-section">
+                        Personal Projects <span class="h-px flex-grow bg-surface-container-highest"></span>
+                    </h2>
+                    <div class="space-y-8">
+                        <a href="https://www.sensefeed.io/" target="_blank" class="block glass-card p-8 group slide-up-section hover:border-l-4 hover:border-l-tertiary transition-all duration-300">
+                            <div class="flex items-start justify-between mb-4">
+                                <div>
+                                    <h3 class="text-2xl font-headline font-bold text-on-surface group-hover:text-tertiary transition-colors">Sense Feed</h3>
+                                </div>
+                                <span class="material-symbols-outlined text-on-surface-variant group-hover:text-tertiary transition-colors">open_in_new</span>
+                            </div>
+                            <p class="text-on-surface-variant leading-relaxed mb-6">
+                                A service allowing users to subscribe to AI-generated summaries of content from YouTube, RSS feeds, and Twitter (X) in one unified dashboard.
+                            </p>
+                            <div class="flex flex-wrap gap-2 text-xs font-label">
+                                <span class="px-3 py-1 bg-white/5 border border-white/10 text-on-surface rounded-full">AI Summarization</span>
+                                <span class="px-3 py-1 bg-white/5 border border-white/10 text-on-surface rounded-full">Content Aggregation</span>
+                                <span class="px-3 py-1 bg-white/5 border border-white/10 text-on-surface rounded-full">Web App</span>
+                            </div>
+                        </a>
+                    </div>
+                </section>
+            </div>
+
+            <!-- Right Column: Technical Skills & Certifications -->
+            <aside class="lg:col-span-4 space-y-16">
+                <!-- Skills Bento -->
+                <section class="slide-up-section delay-1">
+                    <h2 class="text-xl font-headline font-bold text-on-surface mb-8">Technical Skills</h2>
+                    <div class="flex flex-wrap gap-3">
+                        <span class="px-5 py-2.5 bg-tertiary/10 border border-tertiary/20 text-on-surface text-sm font-label rounded-full hover:bg-tertiary/20 transition-colors cursor-default">Python</span>
+                        <span class="px-5 py-2.5 bg-tertiary/10 border border-tertiary/20 text-on-surface text-sm font-label rounded-full hover:bg-tertiary/20 transition-colors cursor-default">SQL</span>
+                        <span class="px-5 py-2.5 bg-tertiary/10 border border-tertiary/20 text-on-surface text-sm font-label rounded-full hover:bg-tertiary/20 transition-colors cursor-default">AI Agents</span>
+                        <span class="px-5 py-2.5 bg-white/5 border border-white/10 text-on-surface text-sm font-label rounded-full hover:bg-white/10 transition-colors cursor-default">AWS</span>
+                        <span class="px-5 py-2.5 bg-white/5 border border-white/10 text-on-surface text-sm font-label rounded-full hover:bg-white/10 transition-colors cursor-default">Web Analytics</span>
+                        <span class="px-5 py-2.5 bg-white/5 border border-white/10 text-on-surface text-sm font-label rounded-full hover:bg-white/10 transition-colors cursor-default">BI Tools</span>
+                    </div>
+                </section>
+
+                <!-- Certifications -->
+                <section class="slide-up-section delay-2">
+                    <h2 class="text-xl font-headline font-bold text-on-surface mb-8">Certifications</h2>
+                    <div class="space-y-4">
+                        <a href="https://www.coursera.org/account/accomplishments/specialization/SRZJCZPJK9DV" target="_blank" class="block glass-card p-5 !rounded-xl border-l-4 border-l-primary hover:border-l-primary hover:opacity-100 opacity-90 transition-opacity">
+                            <h4 class="text-on-surface font-bold text-sm mb-1">Deep Learning Specialization</h4>
+                            <p class="text-xs text-on-surface-variant">Coursera</p>
+                        </a>
+                        <a href="https://lms.fun-mooc.fr/media/attestations/attestation_suivi_course-v1:inria+41026+session02_10dfebdac5e82fa1fc569b0d24620490.pdf" target="_blank" class="block glass-card p-5 !rounded-xl border-l-4 border-l-primary hover:border-l-primary hover:opacity-100 opacity-90 transition-opacity">
+                            <h4 class="text-on-surface font-bold text-sm mb-1">Machine Learning with Scikit-learn</h4>
+                            <p class="text-xs text-on-surface-variant">Inria</p>
+                        </a>
+                        <a href="https://www.coursera.org/account/accomplishments/specialization/2W6FKUGYTWGD" target="_blank" class="block glass-card p-5 !rounded-xl border-l-4 border-l-primary hover:border-l-primary hover:opacity-100 opacity-90 transition-opacity">
+                            <h4 class="text-on-surface font-bold text-sm mb-1">Machine Learning Specialization</h4>
+                            <p class="text-xs text-on-surface-variant">Coursera</p>
+                        </a>
+                        <a href="https://www.coursera.org/account/accomplishments/verify/MFZ74ZEEZXWH" target="_blank" class="block glass-card p-5 !rounded-xl border-l-4 border-l-primary hover:border-l-primary hover:opacity-100 opacity-90 transition-opacity">
+                            <h4 class="text-on-surface font-bold text-sm mb-1">Statistical Inference</h4>
+                            <p class="text-xs text-on-surface-variant">Coursera</p>
+                        </a>
+                    </div>
+                </section>
+            </aside>
+        </div>
+
+        <!-- Download PDF Button Centered at Bottom -->
+        <div class="mt-24 flex justify-center slide-up-section">
+            <a class="flex items-center justify-center gap-3 px-10 py-5 bg-white/5 border border-white/10 text-on-surface font-label font-bold tracking-widest uppercase rounded-full hover:bg-white/10 transition-colors duration-300" href="assets/docs/Andrea_Paglia_CV.pdf" target="_blank">
+                <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">download</span>
+                Download Full Curriculum Vitae
+            </a>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-[#0b1b2d] border-t border-white/5 w-full py-12 mt-24">
+        <div class="flex flex-col md:flex-row justify-between items-center px-8 max-w-7xl mx-auto gap-6">
+            <div class="text-lg font-bold text-[#d6e4f9] font-headline">Andrea Paglia</div>
+            <div class="font-['Inter'] text-sm tracking-wide text-[#d6e4f9]/70">
+                © 2026 Andrea Paglia. All Rights Reserved.
+            </div>
+            <div class="flex gap-6">
+                <a class="text-[#d6e4f9]/50 hover:text-[#00daf3] transition-colors" href="https://github.com/AndreaPaglia" target="_blank" aria-label="GitHub">
+                    <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" clip-rule="evenodd" /></svg>
+                </a>
+                <a class="text-[#d6e4f9]/50 hover:text-[#00daf3] transition-colors" href="https://www.linkedin.com/in/andrea-paglia" target="_blank" aria-label="LinkedIn">
+                    <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z" clip-rule="evenodd" /></svg>
+                </a>
+                <a class="text-[#d6e4f9]/50 hover:text-[#00daf3] transition-colors" href="mailto:contact-removed" aria-label="Email">
+                    <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+                </a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Intersection Observer Script for Scroll Animations -->
+    <script src="assets/js/main.js"></script>
+</body>
+</html>

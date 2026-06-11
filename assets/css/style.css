@@ -1,3 +1,12 @@
+html {
+    scroll-behavior: smooth;
+}
+
+/* Keep anchor targets clear of the fixed nav */
+section[id] {
+    scroll-margin-top: 6rem;
+}
+
 .material-symbols-outlined {
     font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
 }
@@ -43,24 +52,66 @@
     box-shadow: 0 0 16px rgba(0, 218, 243, 0.9);
 }
 
-/* Animations */
-.fade-in-section {
+/* Typing-effect cursor (hero tagline) */
+.typing-cursor {
+    display: inline-block;
+    width: 3px;
+    height: 1em;
+    margin-left: 5px;
+    vertical-align: -0.1em;
+    background: #00daf3;
+    animation: cursor-blink 1.1s steps(2, start) infinite;
+}
+
+@keyframes cursor-blink {
+    to { visibility: hidden; }
+}
+
+/* Without JS the tagline is static, so no cursor */
+html:not(.js) .typing-cursor {
+    display: none;
+}
+
+/* Animations — hidden states only apply when JS is available (html.js),
+   so content stays visible for crawlers and users without JavaScript */
+html.js .fade-in-section {
     opacity: 0;
     transition: opacity 0.8s ease-out;
 }
-.fade-in-section.is-visible {
+html.js .fade-in-section.is-visible {
     opacity: 1;
 }
 
-.slide-up-section {
+html.js .slide-up-section {
     opacity: 0;
     transform: translateY(30px);
     transition: opacity 0.8s ease-out, transform 0.8s ease-out;
 }
-.slide-up-section.is-visible {
+html.js .slide-up-section.is-visible {
     opacity: 1;
     transform: translateY(0);
 }
 
 .delay-1 { transition-delay: 0.1s; }
 .delay-2 { transition-delay: 0.2s; }
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+    html.js .fade-in-section,
+    html.js .slide-up-section {
+        opacity: 1;
+        transform: none;
+        transition: none;
+    }
+    .typing-cursor {
+        animation: none;
+    }
+    .glass-card,
+    .glass-card:hover,
+    .timeline-item:hover .timeline-dot::after {
+        transform: none;
+        transition: none;
+    }
+}

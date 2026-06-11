@@ -1,4 +1,6 @@
-tailwind.config = {
+/** @type {import('tailwindcss').Config} */
+module.exports = {
+    content: ["./index.html", "./assets/js/main.js"],
     darkMode: "class",
     theme: {
         extend: {
@@ -57,11 +59,11 @@ tailwind.config = {
                 "label": ["Space Grotesk"]
             },
             borderRadius: {
-                "DEFAULT": "1rem", 
+                "DEFAULT": "1rem",
                 "sm": "0.5rem",
                 "md": "0.75rem",
-                "lg": "1rem", 
-                "xl": "1.5rem", 
+                "lg": "1rem",
+                "xl": "1.5rem",
                 "2xl": "2rem",
                 "full": "9999px"
             },

@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html class="dark" lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>A/B Test Sample Sizing | Andrea Paglia</title>
+    <meta name="description" content="An interactive A/B test sample-size calculator: estimate the trials and test duration needed to detect a given uplift, for both conversion-rate (proportion) and continuous (t-test) metrics."/>
+    <meta name="author" content="Andrea Paglia"/>
+    <link rel="canonical" href="https://andreapaglia.github.io/ab-test-sample-sizing.html"/>
+    <meta name="theme-color" content="#061423"/>
+
+    <!-- Open Graph / social link previews -->
+    <meta property="og:type" content="article"/>
+    <meta property="og:url" content="https://andreapaglia.github.io/ab-test-sample-sizing.html"/>
+    <meta property="og:title" content="A/B Test Sample Sizing | Andrea Paglia"/>
+    <meta property="og:description" content="Interactive calculator for A/B test sample size and duration, across proportion and t-test metrics."/>
+    <meta name="twitter:card" content="summary"/>
+    <meta name="twitter:title" content="A/B Test Sample Sizing | Andrea Paglia"/>
+    <meta name="twitter:description" content="Interactive calculator for A/B test sample size and duration, across proportion and t-test metrics."/>
+
+    <link rel="icon" type="image/svg+xml" href="assets/favicon.svg"/>
+
+    <!-- Mark JS as available so scroll animations can hide content; without JS everything stays visible -->
+    <script>document.documentElement.classList.add('js');</script>
+
+    <link href="https://fonts.googleapis.com" rel="preconnect"/>
+    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Space+Grotesk:wght@300;400;500;700;900&amp;display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+    <link rel="stylesheet" href="assets/css/tailwind.css">
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body class="bg-background text-on-surface font-body selection:bg-tertiary selection:text-surface">
+    <!-- Constellation background (decorative, drawn by main.js; skipped for reduced-motion users) -->
+    <canvas id="constellation" class="fixed inset-0 -z-10 pointer-events-none" aria-hidden="true"></canvas>
+    <!-- TopNavBar -->
+    <nav class="fixed top-0 w-full z-50 glass-nav">
+        <div class="flex justify-between items-center px-8 py-4 max-w-7xl mx-auto">
+            <a class="flex items-center gap-2 font-headline font-bold tracking-tight text-[#d6e4f9] hover:text-[#00daf3] transition-colors duration-200" href="index.html">
+                <span class="material-symbols-outlined align-middle">arrow_back</span>
+                <span class="hidden sm:inline">Back to CV</span>
+            </a>
+            <div class="hidden md:flex items-center space-x-8 font-headline font-bold tracking-tight">
+                <a class="text-[#d6e4f9] hover:text-[#00daf3] transition-colors duration-200" href="index.html#experience">Experience</a>
+                <a class="text-[#d6e4f9] hover:text-[#00daf3] transition-colors duration-200" href="index.html#education">Education</a>
+                <a class="text-[#d6e4f9] hover:text-[#00daf3] transition-colors duration-200" href="index.html#projects">Projects</a>
+                <a class="text-[#d6e4f9] hover:text-[#00daf3] transition-colors duration-200" href="https://www.linkedin.com/in/andrea-paglia" target="_blank" rel="noopener noreferrer">Contact</a>
+            </div>
+
+            <!-- Social Icons -->
+            <div class="flex items-center gap-4">
+                <a href="https://github.com/AndreaPaglia" target="_blank" rel="noopener noreferrer" class="text-on-surface-variant hover:text-white p-2 rounded-full transition-all duration-300 active:scale-90" aria-label="GitHub">
+                    <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" clip-rule="evenodd" /></svg>
+                </a>
+                <a href="https://www.linkedin.com/in/andrea-paglia" target="_blank" rel="noopener noreferrer" class="text-on-surface-variant hover:text-[#0A66C2] p-2 rounded-full transition-all duration-300 active:scale-90" aria-label="LinkedIn">
+                    <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z" clip-rule="evenodd" /></svg>
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="pt-32 pb-24 px-8 max-w-7xl mx-auto">
+        <!-- Hero -->
+        <header class="mb-16 fade-in-section">
+            <div class="flex items-center gap-3 mb-4">
+                <span class="w-12 h-0.5 bg-tertiary"></span>
+                <span class="font-label text-tertiary uppercase tracking-widest text-sm font-bold">Project · Experimentation</span>
+            </div>
+            <h1 class="text-5xl md:text-7xl font-headline font-black tracking-tighter text-on-surface mb-6">
+                A/B Test <span class="text-tertiary">Sample Sizing.</span>
+            </h1>
+            <p class="text-on-surface-variant text-lg leading-relaxed max-w-3xl font-body">
+                A planning tool for experiments: given a baseline metric and the uplift you want to detect, it
+                estimates the sample size — and therefore the calendar time — each test needs to reach a target
+                statistical power. It covers both <strong class="text-on-surface">conversion-rate</strong> metrics
+                (a normal-approximation proportion test) and <strong class="text-on-surface">continuous</strong>
+                metrics (a two-sample t-test matching <code>statsmodels</code>).
+            </p>
+            <div class="flex flex-wrap gap-2 text-xs font-label mt-6">
+                <span class="px-3 py-1 bg-tertiary/10 border border-tertiary/20 text-on-surface rounded-full">A/B Testing</span>
+                <span class="px-3 py-1 bg-white/5 border border-white/10 text-on-surface rounded-full">Statistical Power</span>
+                <span class="px-3 py-1 bg-white/5 border border-white/10 text-on-surface rounded-full">Interactive Charts</span>
+                <span class="px-3 py-1 bg-white/5 border border-white/10 text-on-surface rounded-full">Runs in the browser</span>
+            </div>
+        </header>
+
+        <!-- Shared configuration -->
+        <section class="glass-card p-8 mb-12 slide-up-section" aria-labelledby="config-heading">
+            <div class="flex items-center justify-between flex-wrap gap-4 mb-8">
+                <h2 id="config-heading" class="text-2xl font-headline font-bold text-on-surface">General configuration</h2>
+                <div class="flex gap-3 text-sm font-label">
+                    <span class="px-4 py-1.5 bg-white/5 border border-white/10 rounded-full">Power <span id="derived-power" class="text-tertiary font-bold">—</span></span>
+                    <span class="px-4 py-1.5 bg-white/5 border border-white/10 rounded-full">Confidence <span id="derived-confidence" class="text-tertiary font-bold">—</span></span>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                <label class="field">
+                    <span class="field-label">One-week population</span>
+                    <input id="in-population" class="calc-input" data-affects="all" type="number" min="1" step="100" value="1000"/>
+                    <span class="field-hint">Users entering the test per week — drives the duration estimate.</span>
+                </label>
+                <label class="field">
+                    <span class="field-label">Alpha — Type&nbsp;I error</span>
+                    <input id="in-alpha" class="calc-input" data-affects="all" type="number" min="0.001" max="0.5" step="0.01" value="0.05"/>
+                    <span class="field-hint">False-positive rate. 0.05 ⇒ 95% confidence.</span>
+                </label>
+                <label class="field">
+                    <span class="field-label">Beta — Type&nbsp;II error</span>
+                    <input id="in-beta" class="calc-input" data-affects="all" type="number" min="0.01" max="0.9" step="0.01" value="0.2"/>
+                    <span class="field-hint">Miss rate. 0.2 ⇒ 80% statistical power.</span>
+                </label>
+            </div>
+        </section>
+
+        <!-- Tabbed calculators -->
+        <section class="slide-up-section" aria-label="Sample-size calculators">
+            <div class="tab-bar" role="tablist" aria-label="Metric type">
+                <button class="tab-btn is-active" role="tab" aria-selected="true" data-tab="prop" type="button">
+                    <span class="material-symbols-outlined">percent</span> Proportion test
+                </button>
+                <button class="tab-btn" role="tab" aria-selected="false" data-tab="ttest" type="button">
+                    <span class="material-symbols-outlined">functions</span> T-test
+                </button>
+            </div>
+
+            <!-- Proportion panel -->
+            <div class="tab-panel" data-panel="prop" role="tabpanel">
+                <p class="text-on-surface-variant mb-6 max-w-3xl">For binary, conversion-style metrics (sign-up rate, click-through, purchase rate). Uses a normal approximation to the difference in proportions.</p>
+
+                <div class="glass-card p-6 md:p-8 mb-8">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 items-start">
+                        <label class="field">
+                            <span class="field-label">P1 — baseline conversion rate</span>
+                            <input id="in-p1" class="calc-input" data-affects="prop" type="number" min="0.001" max="0.999" step="0.01" value="0.1"/>
+                            <span class="field-hint">Current conversion rate of the control group.</span>
+                        </label>
+                        <label class="field-checkbox">
+                            <input id="in-bilateral" class="calc-checkbox" data-affects="prop" type="checkbox" checked/>
+                            <span>
+                                <span class="field-label !mb-0">Bilateral (two-sided) test</span>
+                                <span class="field-hint">Detect changes in either direction. Uncheck for a one-sided test.</span>
+                            </span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="glass-card p-6 md:p-8">
+                    <div class="chart-controls">
+                        <div class="control-group">
+                            <span class="control-label">Allocation (test : control)</span>
+                            <div id="splits-prop" class="split-btns"></div>
+                        </div>
+                        <div class="control-group">
+                            <span class="control-label">Y axis</span>
+                            <div id="axis-prop" class="toggle-btns">
+                                <button class="toggle-btn is-active" data-axis="sample" aria-pressed="true" type="button">Total sample</button>
+                                <button class="toggle-btn" data-axis="weeks" aria-pressed="false" type="button">Duration (weeks)</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="chart-wrap">
+                        <svg id="chart-prop" class="chart-svg" viewBox="0 0 760 380" role="img" aria-label="Required sample size versus expected uplift for the proportion test"></svg>
+                    </div>
+                    <div class="uplift-control">
+                        <div class="uplift-control-head">
+                            <span class="control-label">Expected uplift</span>
+                            <output id="upliftval-prop" class="uplift-out">10%</output>
+                        </div>
+                        <input id="slider-prop" class="uplift-slider" type="range" min="1" max="50" step="1" value="10" aria-label="Expected uplift"/>
+                    </div>
+                    <div id="readout-prop" class="readout"></div>
+                </div>
+            </div>
+
+            <!-- T-test panel -->
+            <div class="tab-panel hidden" data-panel="ttest" role="tabpanel">
+                <p class="text-on-surface-variant mb-6 max-w-3xl">For continuous metrics (revenue per user, session length, basket size). Solves a two-sample t-test for power, using the noncentral-t distribution — equivalent to <code>statsmodels.tt_ind_solve_power</code>.</p>
+
+                <div class="glass-card p-6 md:p-8 mb-8">
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-6">
+                        <label class="field">
+                            <span class="field-label">Mean — baseline</span>
+                            <input id="in-mean" class="calc-input" data-affects="ttest" type="number" step="1" value="60"/>
+                            <span class="field-hint">Average metric value for the control group.</span>
+                        </label>
+                        <label class="field">
+                            <span class="field-label">Standard deviation — baseline</span>
+                            <input id="in-sd" class="calc-input" data-affects="ttest" type="number" min="0.0001" step="0.5" value="5"/>
+                            <span class="field-hint">Spread of the metric in the control group.</span>
+                        </label>
+                        <label class="field">
+                            <span class="field-label">Alternative hypothesis</span>
+                            <select id="in-alternative" class="calc-input" data-affects="ttest">
+                                <option value="two-sided" selected>two-sided</option>
+                                <option value="larger">larger</option>
+                                <option value="smaller">smaller</option>
+                            </select>
+                            <span class="field-hint">Direction of the effect you test for.</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="glass-card p-6 md:p-8">
+                    <div class="chart-controls">
+                        <div class="control-group">
+                            <span class="control-label">Allocation (test : control)</span>
+                            <div id="splits-ttest" class="split-btns"></div>
+                        </div>
+                        <div class="control-group">
+                            <span class="control-label">Y axis</span>
+                            <div id="axis-ttest" class="toggle-btns">
+                                <button class="toggle-btn is-active" data-axis="sample" aria-pressed="true" type="button">Total sample</button>
+                                <button class="toggle-btn" data-axis="weeks" aria-pressed="false" type="button">Duration (weeks)</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="chart-wrap">
+                        <svg id="chart-ttest" class="chart-svg" viewBox="0 0 760 380" role="img" aria-label="Required sample size versus expected uplift for the t-test"></svg>
+                    </div>
+                    <div class="uplift-control">
+                        <div class="uplift-control-head">
+                            <span class="control-label">Expected uplift</span>
+                            <output id="upliftval-ttest" class="uplift-out">10%</output>
+                        </div>
+                        <input id="slider-ttest" class="uplift-slider" type="range" min="1" max="50" step="1" value="10" aria-label="Expected uplift"/>
+                    </div>
+                    <div id="readout-ttest" class="readout"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Methodology -->
+        <section class="mt-16 slide-up-section" aria-labelledby="method-heading">
+            <details class="glass-card p-8 group">
+                <summary class="flex items-center justify-between cursor-pointer list-none">
+                    <h2 id="method-heading" class="text-2xl font-headline font-bold text-on-surface">Methodology &amp; source</h2>
+                    <span class="material-symbols-outlined text-tertiary transition-transform duration-300 group-open:rotate-180">expand_more</span>
+                </summary>
+                <div class="mt-8 space-y-8 text-on-surface-variant leading-relaxed">
+                    <div>
+                        <h3 class="text-on-surface font-headline font-bold mb-3">How it works</h3>
+                        <p>The chart plots required sample size (or test duration) against the expected uplift on a log scale — smaller effects cost disproportionately more data. Pick an allocation split (10/90 → 50/50, test : control; the smaller group is the treatment, keeping a large, stable control) and drag the slider to read off the exact sample, per-group breakdown, and number of weeks at the configured weekly population for any uplift.</p>
+                    </div>
+                    <div>
+                        <h3 class="text-on-surface font-headline font-bold mb-3">Proportion test</h3>
+                        <p>The required sample <em>n</em> for an unequal-allocation two-proportion z-test is:</p>
+                        <pre class="code-block"><code>n = ( z_β·√[ p₁q₁/s₁ + p₂q₂/s₂ ] + z_α·√[ p̄q̄ / (s₁·s₂) ] )²  /  (p₁ − p₂)²
+
+where  p₂ = min(p₁·(1+uplift), 1),  s₂ = test share,  s₁ = 1 − s₂,
+       p̄ = s₁p₁ + s₂p₂,  z_α = Φ⁻¹(1−α/2) two-sided · Φ⁻¹(1−α) one-sided</code></pre>
+                    </div>
+                    <div>
+                        <h3 class="text-on-surface font-headline font-bold mb-3">T-test</h3>
+                        <p>The standardized effect size is <em>d = |μ_treatment − μ_baseline| / σ</em>. The group size <em>n₁</em> is found by solving the noncentral-t power equation for the target power (1 − β) — the same routine as <code>statsmodels.stats.power.tt_ind_solve_power</code>.</p>
+                    </div>
+                    <div>
+                        <h3 class="text-on-surface font-headline font-bold mb-3">Implementation</h3>
+                        <p>The normal, Student-t and noncentral-t distributions are reimplemented in plain JavaScript (no libraries), so the whole tool runs client-side with no backend. The output was validated against <code>scipy</code> / <code>statsmodels</code> across the default and several edge-case parameter sets.</p>
+                    </div>
+                </div>
+            </details>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-[#0b1b2d] border-t border-white/5 w-full py-12 mt-24">
+        <div class="flex flex-col md:flex-row justify-between items-center px-8 max-w-7xl mx-auto gap-6">
+            <a href="index.html" class="text-lg font-bold text-[#d6e4f9] font-headline hover:text-[#00daf3] transition-colors">Andrea Paglia</a>
+            <div class="font-['Inter'] text-sm tracking-wide text-[#d6e4f9]/70">
+                © 2026 Andrea Paglia. All Rights Reserved.
+            </div>
+            <div class="flex gap-6">
+                <a class="text-[#d6e4f9]/50 hover:text-[#00daf3] transition-colors" href="https://github.com/AndreaPaglia" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+                    <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" clip-rule="evenodd" /></svg>
+                </a>
+                <a class="text-[#d6e4f9]/50 hover:text-[#00daf3] transition-colors" href="https://www.linkedin.com/in/andrea-paglia" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+                    <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z" clip-rule="evenodd" /></svg>
+                </a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="assets/js/main.js"></script>
+    <script src="assets/js/ab-test.js"></script>
+</body>
+</html>
